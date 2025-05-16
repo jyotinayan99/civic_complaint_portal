@@ -1,0 +1,66 @@
+=======================
+DATABASE SCHEMA (v1.0)
+=======================
+
+1. USERS
+--------
+| Column        | Type          | Description                               |
+|---------------|---------------|-------------------------------------------|
+| id            | INTEGER (PK)  | Unique user ID                            |
+| username      | TEXT          | Username                                  |
+| email         | TEXT          | Email address                             |
+| password_hash | TEXT          | Hashed password                           |
+| role          | TEXT          | Role (admin, engineer, user, guest)       |
+| created_at    | DATETIME      | Account creation timestamp                |
+
+2. COMPLAINTS
+-------------
+| Column       | Type          | Description                               |
+|--------------|---------------|-------------------------------------------|
+| id           | INTEGER (PK)  | Unique complaint ID                       |
+| user_id      | INTEGER (FK)  | Who submitted the complaint               |
+| title        | TEXT          | Short title/summary                       |
+| description  | TEXT          | Full complaint description                |
+| category     | TEXT          | Complaint category/type                   |
+| status       | TEXT          | New, Assigned, In Progress, Resolved,     |
+|              |               | Closed, Rejected                          |
+| created_at   | DATETIME      | When complaint was submitted              |
+| updated_at   | DATETIME      | Last updated timestamp                    |
+
+3. ASSIGNMENTS
+--------------
+| Column        | Type          | Description                               |
+|---------------|---------------|-------------------------------------------|
+| id            | INTEGER (PK)  | Unique assignment ID                      |
+| complaint_id  | INTEGER (FK)  | Linked complaint                          |
+| engineer_id   | INTEGER (FK)  | Engineer assigned                         |
+| assigned_at   | DATETIME      | Timestamp of assignment                   |
+
+4. COMPLAINT_UPDATES
+---------------------
+| Column        | Type          | Description                               |
+|---------------|---------------|-------------------------------------------|
+| id            | INTEGER (PK)  | Unique update ID                          |
+| complaint_id  | INTEGER (FK)  | Related complaint                         |
+| updated_by    | INTEGER (FK)  | User who made the update (admin/engineer) |
+| status        | TEXT          | Status after update                       |
+| comment       | TEXT          | Optional comment or note                  |
+| updated_at    | DATETIME      | Timestamp                                 |
+
+5. NOTIFICATIONS (Optional)
+----------------------------
+| Column        | Type          | Description                               |
+|---------------|---------------|-------------------------------------------|
+| id            | INTEGER (PK)  | Unique notification ID                    |
+| user_id       | INTEGER (FK)  | User to notify                            |
+| complaint_id  | INTEGER (FK)  | Related complaint (optional)              |
+| message       | TEXT          | Notification message                      |
+| is_read       | BOOLEAN       | Whether notification was read             |
+| created_at    | DATETIME      | Timestamp                                 |
+
+NOTES:
+------
+- Use foreign keys (FK) to link tables (e.g., user_id in Complaints → Users).
+- Index important columns like `status`, `user_id` for performance.
+- Passwords must be hashed before storing.
+- `status` values can be enforced via app logic or DB constraints.

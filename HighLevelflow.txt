@@ -1,0 +1,36 @@
+1. User submits complaint
+Registered or guest user fills complaint form (name, contact, issue category, description, attachments, etc.)
+Complaint saved with status New or Pending
+
+2. Admin manages users and roles
+Admin logs in to a User Management panel
+Admin can add, edit, delete users
+
+Admin assigns roles like:
+User (can submit complaints)
+Admin (full control, assign complaints, manage users)
+Engineer (view & update assigned complaints)
+(optional) Other roles (e.g., Supervisor) if needed
+User roles control access permissions and UI options
+
+3. Admin reviews and assigns complaints
+Admin views list of all complaints
+Filters/searches complaints by status, category, user, engineer assigned, etc.
+Assigns complaint to one or more engineers
+Complaint status updated to Assigned
+
+4. Engineer handles assigned complaints
+Engineer logs in and sees assigned complaints
+Updates status: In Progress, Resolved, or Rejected
+Adds comments or progress updates
+
+5. Complaint closure
+Admin verifies resolved complaints and closes them
+Final status set to Closed
+
+6. Notifications (optional but recommended)
+Email or system notifications sent to users when complaint status changes (submitted, assigned, updated, closed)
+Notifications to engineers on new assignments
+
+7. Reporting and Analytics
+Admins generate reports on complaint volumes, resolution times, user activity, engineer performance, etc.
