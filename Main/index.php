@@ -21,8 +21,9 @@ function loadMain(string $filePath): void {
 }
 
 //startup code
-$logger = LoggerSingleton::getInstance();
+$logFilePath = __DIR__ . '/logs/app.log';
 $mainHtmlPath = __DIR__ . '/static/html/main.html';
+$logger = LoggerSingleton::getInstance();
 
 checkStartup();
 loadMain($mainHtmlPath);

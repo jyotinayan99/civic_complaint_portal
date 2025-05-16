@@ -45,7 +45,7 @@ function doStartupChecks(): void {
             if (!$success) {
                 exitWithError("Failed to create admin user.");
             }
-            echo "Admin user created.\n";
+            $logger->log(LogeLevel::INFO, "Admin user created.\n");
         }
     } catch (PDOException $e) {
         exitWithError("Error checking/creating admin user: " . $e->getMessage());
