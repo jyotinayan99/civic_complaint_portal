@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Civic Portal: initialize database",
+      "type": "process",
+      "command": "php",
+      "args": ["scripts/setup.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Civic Portal: seed demo data",
+      "type": "process",
+      "command": "php",
+      "args": ["scripts/seed.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Civic Portal: initialize database",
+      "problemMatcher": []
+    },
+    {
+      "label": "Civic Portal: run local server",
+      "type": "process",
+      "command": "php",
+      "args": ["-S", "localhost:8000", "-t", "public", "public/index.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Civic Portal: run tests",
+      "type": "process",
+      "command": "composer",
+      "args": ["test"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

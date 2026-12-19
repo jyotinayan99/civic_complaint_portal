@@ -1,0 +1,39 @@
+{
+  "name": "civic-portal/complaint-management",
+  "description": "A server-rendered civic complaint management portal.",
+  "license": "proprietary",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-ctype": "*",
+    "ext-fileinfo": "*",
+    "ext-filter": "*",
+    "ext-pdo": "*",
+    "ext-pdo_sqlite": "*",
+    "ext-session": "*"
+  },
+  "require-dev": {
+    "ext-mbstring": "*",
+    "phpunit/phpunit": "^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "CivicPortal\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "CivicPortal\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/phpunit tests",
+    "check": "php -l public/index.php"
+  },
+  "config": {
+    "sort-packages": true,
+    "platform": {
+      "php": "8.3.0"
+    }
+  }
+}
